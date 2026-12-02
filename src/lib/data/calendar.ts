@@ -54,6 +54,23 @@ export async function listEventsInRange(
   return (data ?? []).map(mapEvent);
 }
 
+/** Upcoming events on or after `fromDate` (YYYY-MM-DD), soonest first. */
+export async function listUpcomingEvents(
+  supabase: SupabaseClient,
+  fromDate: string,
+  limit = 5,
+): Promise<CalEvent[]> {
+  const { data, error } = await supabase
+    .from("calendar_events")
+    .select(COLS)
+    .gte("event_date", fromDate)
+    .order("event_date", { ascending: true })
+    .order("start_time", { ascending: true, nullsFirst: true })
+    .limit(limit);
+  if (error) throw error;
+  return (data ?? []).map(mapEvent);
+}
+
 export async function getEvent(supabase: SupabaseClient, id: string): Promise<CalEvent | null> {
   const { data, error } = await supabase.from("calendar_events").select(COLS).eq("id", id).maybeSingle();
   if (error) throw error;

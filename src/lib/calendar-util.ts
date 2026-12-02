@@ -56,3 +56,22 @@ export function formatTime(t: string | null): string | null {
 export function todayISO(now: Date = new Date()): string {
   return `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}-${pad(now.getUTCDate())}`;
 }
+
+/** Whole days from today to an ISO date (negative = past). */
+export function daysUntil(dateISO: string, now: Date = new Date()): number {
+  const today = Date.parse(`${todayISO(now)}T00:00:00Z`);
+  const target = Date.parse(`${dateISO}T00:00:00Z`);
+  if (Number.isNaN(target)) return NaN;
+  return Math.round((target - today) / 86_400_000);
+}
+
+/** A short human countdown: "Today", "Tomorrow", "In 3 days". */
+export function relativeDay(dateISO: string, now: Date = new Date()): string {
+  const d = daysUntil(dateISO, now);
+  if (Number.isNaN(d)) return "";
+  if (d === 0) return "Today";
+  if (d === 1) return "Tomorrow";
+  if (d > 1) return `In ${d} days`;
+  if (d === -1) return "Yesterday";
+  return `${Math.abs(d)} days ago`;
+}
