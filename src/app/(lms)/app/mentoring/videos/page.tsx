@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { requireRole } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { listMyVideos } from "@/lib/data/videos";
 import { VideoEmbed } from "@/components/lms/VideoEmbed";
-import { EmptyState } from "@/components/ui/Table";
+import { PageHeader } from "@/components/lms/PageHeader";
+import { EmptyState } from "@/components/lms/EmptyState";
 import { VideoForm } from "./VideoForm";
 import { deleteVideoAction } from "./actions";
 
@@ -17,22 +17,21 @@ export default async function MentorVideosPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Link href="/app/mentoring" className="text-sm text-ink-soft hover:text-ink">
-        ← Mentoring
-      </Link>
-      <h1 className="mt-4 text-2xl font-semibold text-ink">Videos</h1>
-      <p className="mt-1 text-sm text-ink-soft">
-        Post a YouTube or Vimeo link. Your mentees watch it in their “My learning” area.
-      </p>
+      <PageHeader
+        back={{ href: "/app/mentoring", label: "Mentoring" }}
+        eyebrow="Mentoring"
+        title="Videos"
+        subtitle="Post a YouTube or Vimeo link. Your mentees watch it in their “My learning” area."
+      />
 
       <div className="mt-6 rounded-[var(--radius-lg)] border border-cream-200 bg-white p-6">
         <VideoForm />
       </div>
 
-      <h2 className="mt-10 text-lg font-semibold text-forest">Your posted videos</h2>
+      <h2 className="mt-10 font-display text-lg font-semibold text-forest">Your posted videos</h2>
       <div className="mt-4 space-y-6">
         {videos.length === 0 ? (
-          <EmptyState title="No videos yet.">Post your first video above.</EmptyState>
+          <EmptyState icon="video" title="No videos yet">Post your first video above — it appears here once saved.</EmptyState>
         ) : (
           videos.map((v) => (
             <div key={v.id} className="rounded-[var(--radius-lg)] border border-cream-200 bg-white p-4">

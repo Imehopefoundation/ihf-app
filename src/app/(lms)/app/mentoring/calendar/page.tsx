@@ -6,6 +6,7 @@ import { listEventsInRange, getEvent } from "@/lib/data/calendar";
 import { monthRange, monthParam } from "@/lib/calendar-util";
 import { Calendar } from "@/components/lms/Calendar";
 import { EventList } from "@/components/lms/EventList";
+import { PageHeader } from "@/components/lms/PageHeader";
 import { EventForm } from "./EventForm";
 import { deleteEventAction } from "./actions";
 
@@ -28,13 +29,12 @@ export default async function MentorCalendarPage({
 
   return (
     <div className="mx-auto max-w-4xl">
-      <Link href="/app/mentoring" className="text-sm text-ink-soft hover:text-ink">
-        ← Mentoring
-      </Link>
-      <h1 className="mt-4 text-2xl font-semibold text-ink">Calendar</h1>
-      <p className="mt-1 text-sm text-ink-soft">
-        Add classes, assessments and submission deadlines. Your mentees see these in their own calendar.
-      </p>
+      <PageHeader
+        back={{ href: "/app/mentoring", label: "Mentoring" }}
+        eyebrow="Mentoring"
+        title="Calendar"
+        subtitle="Add classes, assessments and submission deadlines. Your mentees see these in their own calendar."
+      />
 
       <div className="mt-6">
         <Calendar year={year} month={month} events={events} basePath="/app/mentoring/calendar" />

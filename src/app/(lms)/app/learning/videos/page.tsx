@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { requireRole } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { listVideos } from "@/lib/data/videos";
 import { VideoEmbed } from "@/components/lms/VideoEmbed";
-import { EmptyState } from "@/components/ui/Table";
+import { PageHeader } from "@/components/lms/PageHeader";
+import { EmptyState } from "@/components/lms/EmptyState";
 
 export const metadata: Metadata = { title: "Videos" };
 
@@ -15,16 +15,17 @@ export default async function MenteeVideosPage() {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <Link href="/app/learning" className="text-sm text-ink-soft hover:text-ink">
-        ← My learning
-      </Link>
-      <h1 className="mt-4 text-2xl font-semibold text-ink">Videos</h1>
-      <p className="mt-1 text-sm text-ink-soft">Watch the videos your mentors have posted.</p>
+      <PageHeader
+        back={{ href: "/app/learning", label: "My learning" }}
+        eyebrow="Learning"
+        title="Videos"
+        subtitle="Watch the videos your mentors have posted."
+      />
 
       {videos.length === 0 ? (
         <div className="mt-6">
-          <EmptyState title="No videos yet.">
-            Your mentors haven&apos;t posted any videos yet. Check back soon.
+          <EmptyState icon="video" title="No videos yet">
+            Your mentors haven&apos;t posted any videos yet. Check back soon — they&apos;re coming.
           </EmptyState>
         </div>
       ) : (

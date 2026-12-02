@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { requireRole } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { listMySessions } from "@/lib/data/sessions";
 import { SessionList } from "@/components/lms/SessionList";
+import { PageHeader } from "@/components/lms/PageHeader";
 import { SessionForm } from "./SessionForm";
 import { deleteSessionAction } from "./actions";
 
@@ -16,13 +16,12 @@ export default async function MentorSessionsPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Link href="/app/mentoring" className="text-sm text-ink-soft hover:text-ink">
-        ← Mentoring
-      </Link>
-      <h1 className="mt-4 text-2xl font-semibold text-ink">Sessions</h1>
-      <p className="mt-1 text-sm text-ink-soft">
-        Record that a session happened — devotion and Code of Conduct. Your mentees can see the record.
-      </p>
+      <PageHeader
+        back={{ href: "/app/mentoring", label: "Mentoring" }}
+        eyebrow="Mentoring"
+        title="Sessions"
+        subtitle="Record that a session happened — devotion and Code of Conduct. Your mentees can see the record."
+      />
 
       <div className="mt-6 rounded-[var(--radius-lg)] border border-cream-200 bg-white p-6">
         <SessionForm />

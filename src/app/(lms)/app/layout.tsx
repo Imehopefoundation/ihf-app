@@ -56,7 +56,7 @@ export default async function LmsLayout({ children }: { children: ReactNode }) {
 
   return (
     <ToastProvider>
-      <LmsShell email={user.email ?? ""} items={navItems}>
+      <LmsShell email={user.email ?? ""} name={name} items={navItems}>
         {children}
       </LmsShell>
     </ToastProvider>

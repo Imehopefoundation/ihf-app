@@ -4,6 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import { getProfileName } from "@/lib/data/profile";
 import { StatusChip } from "@/components/ui/StatusChip";
 import { Button } from "@/components/ui/Button";
+import { PageHeader } from "@/components/lms/PageHeader";
+import { Avatar } from "@/components/lms/Avatar";
 import { signOut } from "@/app/(auth)/actions";
 import { NameForm } from "./NameForm";
 
@@ -15,15 +17,28 @@ export default async function AccountPage() {
   const name = await getProfileName(supabase, user.id);
 
   return (
-    <div className="mx-auto max-w-xl space-y-6">
+    <div className="mx-auto max-w-xl">
+      <PageHeader eyebrow="You" title="Account" subtitle="Your details and how we greet you." />
+
+      <div className="mt-6 space-y-6">
+      {name && (
+        <div className="flex items-center gap-4 rounded-[var(--radius-lg)] border border-cream-200 bg-white p-5">
+          <Avatar name={name} className="h-12 w-12 text-sm" />
+          <div className="min-w-0">
+            <p className="font-display text-lg font-semibold text-ink">{name}</p>
+            <p className="truncate text-sm text-ink-soft">{user.email}</p>
+          </div>
+        </div>
+      )}
+
       <div className="rounded-[var(--radius-lg)] border border-cream-200 bg-white p-8">
-        <h1 className="text-2xl font-semibold text-ink">Your name</h1>
+        <h2 className="font-display text-lg font-semibold text-ink">Your name</h2>
         <p className="mt-1 mb-4 text-sm text-ink-soft">This is how we greet you in the LMS.</p>
         <NameForm currentName={name} />
       </div>
 
       <div className="rounded-[var(--radius-lg)] border border-cream-200 bg-white p-8">
-        <h2 className="text-lg font-semibold text-ink">Account details</h2>
+        <h2 className="font-display text-lg font-semibold text-ink">Account details</h2>
         <dl className="mt-6 space-y-4 text-sm">
           <div>
             <dt className="font-medium text-ink-soft">Signed in as</dt>
@@ -49,6 +64,7 @@ export default async function AccountPage() {
             Sign out
           </Button>
         </form>
+      </div>
       </div>
     </div>
   );

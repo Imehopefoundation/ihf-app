@@ -7,6 +7,7 @@ import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/cn";
 import type { LmsNavItem } from "./nav";
 import { Icon } from "./icons";
+import { Avatar } from "./Avatar";
 import { signOut } from "@/app/(auth)/actions";
 
 /**
@@ -63,10 +64,12 @@ function NavList({
  *  public website chrome (SiteHeader/SiteFooter). */
 export function LmsShell({
   email,
+  name,
   items,
   children,
 }: {
   email: string;
+  name: string;
   items: readonly LmsNavItem[];
   children: React.ReactNode;
 }) {
@@ -102,8 +105,11 @@ export function LmsShell({
             <Link href="/" className="hidden text-sm text-ink-soft hover:text-ink sm:inline">
               View website
             </Link>
-            <span className="hidden max-w-[16rem] truncate text-sm text-ink-soft md:inline" title={email}>
-              {email}
+            <span className="flex items-center gap-2" title={email}>
+              <Avatar name={name} />
+              <span className="hidden max-w-[12rem] truncate text-sm font-medium text-ink sm:inline">
+                {name}
+              </span>
             </span>
             <form action={signOut}>
               <button

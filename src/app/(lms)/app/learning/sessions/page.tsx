@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { requireRole } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { listSessions } from "@/lib/data/sessions";
 import { SessionList } from "@/components/lms/SessionList";
+import { PageHeader } from "@/components/lms/PageHeader";
+import { EmptyState } from "@/components/lms/EmptyState";
 
 export const metadata: Metadata = { title: "Sessions" };
 
@@ -14,16 +15,21 @@ export default async function MenteeSessionsPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Link href="/app/learning" className="text-sm text-ink-soft hover:text-ink">
-        ← My learning
-      </Link>
-      <h1 className="mt-4 text-2xl font-semibold text-ink">Sessions</h1>
-      <p className="mt-1 text-sm text-ink-soft">
-        A record of your sessions — devotion and Code of Conduct.
-      </p>
+      <PageHeader
+        back={{ href: "/app/learning", label: "My learning" }}
+        eyebrow="Learning"
+        title="Sessions"
+        subtitle="A record of your sessions — devotion and Code of Conduct."
+      />
 
       <div className="mt-6">
-        <SessionList sessions={sessions} emptyText="No sessions recorded yet." />
+        {sessions.length === 0 ? (
+          <EmptyState icon="sessions" title="No sessions yet">
+            When your mentor records a session, it will appear here.
+          </EmptyState>
+        ) : (
+          <SessionList sessions={sessions} />
+        )}
       </div>
     </div>
   );
