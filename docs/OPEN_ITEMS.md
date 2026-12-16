@@ -3,7 +3,60 @@
 Tracks every unknown and every deliberate deviation from CLAUDE.md, per the
 brief ("Mark unknowns [CONFIRM] or [VERIFY] … in docs/OPEN_ITEMS.md").
 
-Last updated: 2026-11-09 (Phase 0).
+Last updated: 2026-12-16 (founder content call).
+
+## Founder content call — website revisions (2026-12-16)
+Applied from a founder call ("make these adjustments"). Copy changes are done;
+the items below either need the founder to confirm a specific, or flag a
+terminology change that CLAUDE.md still describes the old way.
+
+- **Terminology shift away from "Skills Development" [CONFIRM — affects CLAUDE.md].**
+  The founder finds "Skills Development" sounds governmental. The flagship
+  programme is renamed **"Technical Capacity Building"** across the public site
+  (home, /programmes). The guiding framework wording is shifted from
+  "Financial competence · Faith · Technical competence" to **"Faith · Capacity
+  Building · Community"** (hero eyebrow + home "Approach"). CLAUDE.md still reads
+  the old way (Programmes §1 "Skills Development (flagship)"; Organisation
+  "Approach … Financial competence, Faith, Technical competence") and explicitly
+  bans "vocational/tailoring/carpentry/agriculture" (unaffected). **CLAUDE.md is
+  the governing doc — not edited without written approval.** Confirm the new
+  terms so CLAUDE.md can be updated to match.
+- **Formal Vision/Mission statements left as CLAUDE.md defines them** (they still
+  say "skills development"). Marketing copy now says "capacity building". Confirm
+  whether the founder wants the formal Mission reworded too.
+- **Our Story rewritten** around inner vs outer poverty (a "poverty of the mind";
+  past efforts fixed external factors and neglected internal ones; IHF addresses
+  the internal, combined with the gifts already there). Home teaser + a new
+  /about "Our story" section. Paraphrased from the dictation — **review wording.**
+  Deliberately does *not* name any group in a stigmatising way on public pages.
+- **"How mentoring works"** step list added to /programmes (matched to a field →
+  paired with a vetted mentor in age range → regular portal videos → monthly
+  assessments → **supervised** online mentor sessions). Phrased to honour the
+  safeguarding rule (no unsupervised private sessions).
+- **Education & Scholarships** copy now states full support + a shared benchmark
+  (may lose scholarship if below it) + invitation into church/spiritual
+  community. **[CONFIRM]** the exact benchmark/consequence wording.
+- **Welfare & Support** copy now emphasises small, practical projects (kept the
+  CLAUDE.md rules: never "discretion"; recipients never named).
+- **Age ranges clarified** on /programmes: 6–11 the parent/guardian takes part
+  (no child login); 12–16 parent consent + supervised teen account. **[CONFIRM]**
+  this is the intended per-programme handling (founder asked "what are the 6–11s
+  doing?").
+- **Scripture [CONFIRM].** Founder wants the **primary scripture from Job**, and
+  full scripture *not* dumped on pages (reference subtly). Job 14:9 ("at the
+  scent of water it will bud…") is already the home closing band and fits the
+  hope/renewal theme. **Confirm the exact Job verse** and whether to replace or
+  trim the home "Scripture and reflection" block (currently 2 Timothy 2:2, full
+  text). Not changed yet pending the reference.
+- **No photographs for now.** Founder does not want real-looking placeholder
+  photos (they feel fake with no consented assets yet). The hero and Our Story
+  no longer render `hero-hope.webp` / `our-story.webp`; the dignified
+  silhouette/placeholder shows instead. Files kept in `public/photos/`; re-enable
+  by passing `photoSrc` again once consented portraits arrive (see below).
+- **Africa map confirmed.** The hero map is the full African continent
+  (`AfricaMap` / `AFRICA_PATH`), not Nigeria. Only a stale "map of Nigeria"
+  code comment remained and was corrected. If the live site still looks like
+  Nigeria, it is showing an older deploy — redeploy from `main`.
 
 ## Approved deviations from CLAUDE.md
 - **Brand palette & type follow the Lovable design, not CLAUDE.md's brand section.**
@@ -18,22 +71,18 @@ Last updated: 2026-11-09 (Phase 0).
   brief. The brief's **logo** and **imagery**
   rules still apply (approved SVG logos only; consented photography only).
 
-## Imagery placeholders — MUST swap before launch [CONFIRM]
-- **`public/photos/our-story.webp`** (Our Story section, shown across the three
-  cylindrical frames): owner-supplied **placeholder** (2026-11-13). This is a
-  **stock photo of identifiable children**, which CLAUDE.md forbids for launch
-  ("real African youth photography with documented consent only; no stock photos
-  of identifiable children"). Used now only so the owner can see the layout.
-  **Replace before go-live** with a consented IHF group photo (EXIF/GPS already
-  stripped on import; do the same for the replacement). The `photoSrc` prop on
-  `OurStory` makes the swap a one-line change.
+## Imagery placeholders — NOT rendered (founder decision 2026-12-16)
+The hero and Our Story no longer pass `photoSrc`, so neither photo renders; the
+dignified silhouette/placeholder shows instead. Founder does not want
+real-looking photos until consented IHF assets exist. Files kept for when they do.
+- **`public/photos/our-story.webp`** (Our Story, three cylindrical frames):
+  owner-supplied **placeholder** (2026-11-13), a **stock photo of identifiable
+  children** — CLAUDE.md forbids this for launch. To re-enable once a consented
+  IHF group photo exists, pass `photoSrc` to `OurStory` (strip EXIF/GPS on import).
 - **`public/photos/hero-hope.webp`** (Hero, clipped into the Africa map):
-  owner-supplied **placeholder** (2026-11-13) — a child with arms raised wearing
-  an "I HAVE HOPE" shirt. Same caveat as above: **stock photo of an identifiable
-  child**; replace before go-live with a consented portrait (EXIF/GPS stripped on
-  import; do the same for the replacement). Swap via the `HeroHope` `photoSrc`
-  prop. The floating "I have hope" tag now shows only for the silhouette
-  placeholder (the real portrait carries the message on the shirt).
+  owner-supplied **placeholder** (2026-11-13), a **stock photo of an identifiable
+  child**. To re-enable with a consented portrait, pass `photoSrc` to `HeroHope`
+  (strip EXIF/GPS on import). The portrait then carries its own "I have hope".
 
 ## Resolved by consultation (12 Nov 2026) — see docs/CONSULTATION.md
 - **Payments**: owner confirmed **multiple options** via a method selector —

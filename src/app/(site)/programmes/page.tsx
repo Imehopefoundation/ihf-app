@@ -4,7 +4,7 @@ import { Section, Eyebrow, SectionTitle, Lead } from "@/components/site/primitiv
 export const metadata: Metadata = {
   title: "Programmes",
   description:
-    "Skills Development, Education & Scholarships, and Welfare & Support — IHF's three mission expressions.",
+    "Technical Capacity Building, Education & Scholarships, and Welfare & Support — IHF's three mission expressions.",
 };
 
 type Programme = {
@@ -17,11 +17,11 @@ type Programme = {
 
 const PROGRAMMES: Programme[] = [
   {
-    id: "skills-development",
+    id: "technical-capacity-building",
     eyebrow: "Our flagship programme",
-    title: "Skills Development",
+    title: "Technical Capacity Building",
     body:
-      "Faith-rooted masterclasses that turn potential into dignified, future-ready skill. For active mentees, IHF covers tools, materials, data and transport so that cost is never the reason a gift goes undeveloped.",
+      "Faith-rooted masterclasses that build real, future-ready capacity in a chosen field. For active mentees, IHF covers tools, materials, data and transport so that cost is never the reason a gift goes undeveloped.",
     points: ["AI", "Fashion Design", "Content Production"],
   },
   {
@@ -29,16 +29,41 @@ const PROGRAMMES: Programme[] = [
     eyebrow: "Learning anchored in faith",
     title: "Education & Scholarships",
     body:
-      "Opening doors to quality Christian education and walking alongside learners as they grow in knowledge and character.",
-    points: ["School partnerships", "Scholarships", "Mentorship in learning"],
+      "We walk alongside scholarship students with full support as they grow in knowledge and character. Each student is held to a shared benchmark — remaining below it may mean a scholarship is not continued — and every student is warmly invited into church and spiritual community.",
+    points: ["Full support", "A shared benchmark", "Spiritual community"],
   },
   {
     id: "welfare-support",
     eyebrow: "Dignity, partnership and stewardship",
     title: "Welfare & Support",
     body:
-      "Standing with members and communities in seasons of need, with respect and care. Help is given as dignity, never charity, and individual circumstances are never named publicly.",
-    points: ["Practical support", "Referrals", "Walking alongside"],
+      "Standing with members through small, practical projects that meet real need with respect. Help is given as dignity, never charity, and individual circumstances are never named publicly.",
+    points: ["Small, practical projects", "Partnership", "Walking alongside"],
+  },
+];
+
+// How mentoring works — the intentional path every active mentee walks.
+// Safeguarding: sessions with a mentor are always supervised, never private.
+const HOW_IT_WORKS: { title: string; body: string }[] = [
+  {
+    title: "Matched to a field",
+    body: "A member is matched to the field that best fits their gifts and calling.",
+  },
+  {
+    title: "Paired with a mentor",
+    body: "An invited, vetted mentor in that field is paired within the member's age range.",
+  },
+  {
+    title: "Learn in the portal",
+    body: "Teaching videos are released regularly in the member's own secure portal.",
+  },
+  {
+    title: "Assessed and encouraged",
+    body: "Monthly project-based assessments, reviewed before release, show real growth.",
+  },
+  {
+    title: "Meet, supervised",
+    body: "Members then meet their mentor in supervised online sessions — never unsupervised.",
   },
 ];
 
@@ -66,9 +91,11 @@ export default function ProgrammesPage() {
         <Eyebrow>Programmes</Eyebrow>
         <SectionTitle>Three mission expressions</SectionTitle>
         <Lead>
-          Every programme serves two age groups — 6–11 and 12–16 — with matching
-          and waitlists kept separate for each, so that every member is walked
-          with in a way that fits their stage.
+          Every programme serves two age groups, each walked with in the way
+          that fits their stage. For 6–11, a parent or guardian takes part on
+          the child&apos;s behalf — there is no child login. For 12–16, a parent
+          consents and the young person has a limited, supervised account of
+          their own. Matching and waitlists are kept separate for each group.
         </Lead>
       </Section>
 
@@ -96,6 +123,25 @@ export default function ProgrammesPage() {
           </div>
         </Section>
       ))}
+
+      <Section tone="white">
+        <Eyebrow>How mentoring works</Eyebrow>
+        <SectionTitle>Matched with purpose, walked with in step.</SectionTitle>
+        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {HOW_IT_WORKS.map((step, i) => (
+            <li
+              key={step.title}
+              className="rounded-[var(--radius-lg)] border border-cream-200 bg-cream-100/60 p-5"
+            >
+              <span className="text-xs font-semibold text-gold">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-2 font-semibold text-forest">{step.title}</h3>
+              <p className="mt-2 text-sm text-ink-soft">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
       <Section tone="forest" className="text-center">
         <SectionTitle onDark>Ready to begin?</SectionTitle>

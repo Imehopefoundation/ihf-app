@@ -12,21 +12,21 @@ import { OurStory } from "@/components/site/OurStory";
 const PROGRAMMES = [
   {
     eyebrow: "Our flagship programme",
-    title: "Skills Development",
+    title: "Technical Capacity Building",
     body:
-      "Faith-rooted masterclasses in AI, Fashion Design and Content Production that turn potential into dignified, future-ready skill. IHF covers tools, materials, data and transport for active mentees.",
+      "Faith-rooted masterclasses in AI, Fashion Design and Content Production that build real, future-ready capacity. IHF covers tools, materials, data and transport for active mentees.",
   },
   {
     eyebrow: "Learning anchored in faith",
     title: "Education & Scholarships",
     body:
-      "Opening doors to quality Christian education and walking alongside learners as they grow in knowledge and character.",
+      "We walk alongside scholarship students with full support, hold them to a shared benchmark, and welcome them into church and spiritual community as they grow in knowledge and character.",
   },
   {
     eyebrow: "Dignity, partnership and stewardship",
     title: "Welfare & Support",
     body:
-      "Standing with members and communities in seasons of need, with respect and care, so that help is given as dignity, never charity.",
+      "Standing with members through small, practical projects that meet real need with respect — help given as dignity, never charity.",
   },
 ];
 
@@ -48,17 +48,18 @@ const INVITATIONS = [
 export default function Home() {
   return (
     <>
-      {/* Hero — "Raising a generation that raises others" + youth in the map of Nigeria */}
-      <HeroHope photoSrc="/photos/hero-hope.webp" />
+      {/* Hero — "Raising a generation that raises others" + youth within the map of Africa.
+          Photos intentionally omitted until consented portraits arrive (dignified placeholder). */}
+      <HeroHope />
 
       {/* Our Story */}
-      <OurStory photoSrc="/photos/our-story.webp" />
+      <OurStory />
 
       {/* Our calling */}
       <Section tone="forest">
         <Eyebrow onDark>Our calling</Eyebrow>
         <SectionTitle onDark className="max-w-4xl">
-          To awaken potential and break the chains of mental and financial
+          To awaken the potential and break the chains of mental and financial
           poverty across Africa.
         </SectionTitle>
         <div className="mt-10 grid gap-8 border-t border-white/15 pt-8 sm:grid-cols-2">
@@ -73,9 +74,10 @@ export default function Home() {
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-widest text-gold-soft">Approach</h3>
             <p className="mt-2 text-cream/85">
-              Three connected parts — financial competence, faith and technical
-              competence — where spiritual growth and practical skill reinforce
-              one another.
+              Three connected parts — faith, capacity building and community —
+              where spiritual growth and real-world capacity reinforce one
+              another, carried within a community that keeps each person
+              accountable.
             </p>
           </div>
         </div>
