@@ -25,7 +25,7 @@ export function HeroHope({ photoSrc }: { photoSrc?: string }) {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/give" className={buttonClasses("give", "lg")}>
-              ♥ Give to the movement
+              🌱 Plant a seed
             </Link>
             <Link href="/contact" className={buttonClasses("secondary", "lg")}>
               Get in touch
