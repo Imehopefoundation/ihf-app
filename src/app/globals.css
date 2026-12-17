@@ -113,74 +113,122 @@
 
 /* ---------------------------------------------------------------------------
  * "Plant a seed" give gesture (src/components/site/PlantASeed.tsx).
- * A native <input type="range"> is used so the thumb is dragged by the browser:
- * no JS-set inline transforms, which the strict production CSP would block.
- * All styling lives here in the stylesheet (served from 'self'), so it is
- * CSP-safe. Motion is gated by the global prefers-reduced-motion rule above.
+ * The visitor taps the earth to plant seeds into fixed spots; each sprouts.
+ * Inspired by Plant-for-the-Planet's "plant, then give" interaction.
+ * Spot positions are fixed CSS classes (no JS-set inline coordinates, which the
+ * strict production CSP would block); planting only toggles a class. All styling
+ * lives here (served from 'self'). Motion is gated by the global
+ * prefers-reduced-motion rule above.
  * ------------------------------------------------------------------------- */
-.seed-range {
-  -webkit-appearance: none;
-  appearance: none;
+/* The scene the visitor taps: dark sky over a band of soil. It is a <button>
+ * for keyboard and screen-reader use. */
+.grove-scene {
+  position: relative;
+  display: block;
   width: 100%;
-  height: 56px;
-  margin: 0;
-  background: transparent;
-  cursor: grab;
-  touch-action: pan-y; /* let the page scroll vertically; we drive the thumb horizontally */
+  height: 230px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  border: 1px solid rgba(217, 176, 85, 0.18);
+  background:
+    radial-gradient(95% 70% at 50% 6%, rgba(194, 145, 47, 0.16), transparent 60%),
+    linear-gradient(180deg, #0d0a05 0%, #140f08 54%, #241a0e 54%, #19120a 100%);
 }
-.seed-range:active { cursor: grabbing; }
+.grove-scene:disabled { cursor: default; }
+.grove-scene:focus-visible { outline: 2px solid var(--color-gold-soft); outline-offset: 3px; }
 
-/* Track */
-.seed-range::-webkit-slider-runnable-track {
-  height: 56px;
-  border-radius: 9999px;
+/* The band of soil along the bottom. */
+.grove-soil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
   background:
-    linear-gradient(90deg, rgba(194, 145, 47, 0.14), rgba(194, 145, 47, 0.04));
-  border: 1px solid rgba(217, 176, 85, 0.35);
-}
-.seed-range::-moz-range-track {
-  height: 56px;
-  border-radius: 9999px;
-  background:
-    linear-gradient(90deg, rgba(194, 145, 47, 0.14), rgba(194, 145, 47, 0.04));
-  border: 1px solid rgba(217, 176, 85, 0.35);
-}
-.seed-range::-moz-range-progress {
-  height: 56px;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, var(--color-give-dark), var(--color-give));
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 11px),
+    linear-gradient(180deg, #2c2012, #140d07);
+  box-shadow: inset 0 5px 12px rgba(0, 0, 0, 0.5);
 }
 
-/* Thumb — the seed */
-.seed-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 44px;
-  height: 44px;
-  margin-top: 5px; /* centre the 44px seed in the 56px track */
-  border-radius: 9999px;
-  background: radial-gradient(circle at 35% 30%, var(--color-gold-soft), var(--color-give) 55%, var(--color-give-dark));
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-  cursor: grab;
+/* Invitation to tap; fades after the first seed. */
+.grove-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40%;
+  transform: translateY(-50%);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(251, 248, 241, 0.62);
+  pointer-events: none;
 }
-.seed-range::-moz-range-thumb {
-  width: 44px;
-  height: 44px;
-  border-radius: 9999px;
-  background: radial-gradient(circle at 35% 30%, var(--color-gold-soft), var(--color-give) 55%, var(--color-give-dark));
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-  cursor: grab;
+
+/* Planting spots — fixed positions so no inline coordinates are needed. */
+.seed-spot {
+  position: absolute;
+  width: 56px;
+  height: 96px;
+  margin-left: -28px; /* centre on the left% below */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
 }
-.seed-range:focus-visible::-webkit-slider-thumb {
-  outline: 2px solid var(--color-gold-soft);
-  outline-offset: 3px;
+.seed-spot-0 { left: 14%; bottom: 8px; }
+.seed-spot-1 { left: 31%; bottom: 30px; }
+.seed-spot-2 { left: 50%; bottom: 4px; }
+.seed-spot-3 { left: 69%; bottom: 26px; }
+.seed-spot-4 { left: 86%; bottom: 12px; }
+/* spots set further back read smaller, for depth */
+.seed-spot-1 .seed-plant,
+.seed-spot-3 .seed-plant { width: 32px; height: 58px; }
+
+/* The little mound shown before a spot is planted. */
+.seed-mound {
+  position: absolute;
+  bottom: 0;
+  width: 26px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 25%, #3a2a17, #170f07);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.06);
+  transition: opacity 0.3s ease;
 }
-.seed-range:focus-visible::-moz-range-thumb {
-  outline: 2px solid var(--color-gold-soft);
-  outline-offset: 3px;
+.seed-spot.is-planted .seed-mound { opacity: 0; }
+
+/* The plant that grows when the spot is planted. */
+.seed-plant {
+  position: relative;
+  width: 40px;
+  height: 72px;
+  transform: scale(0); /* hidden until planted */
+  transform-origin: 50% 100%;
 }
+.seed-spot.is-planted .seed-plant {
+  animation: seed-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Gentle nudge inviting the tap; fades once planting begins. */
+@keyframes seed-nudge {
+  0%, 100% { transform: translateY(-50%) translateX(0); opacity: 0.75; }
+  50% { transform: translateY(-50%) translateX(4px); opacity: 1; }
+}
+.seed-hint { animation: seed-nudge 1.8s ease-in-out infinite; }
+
+/* The grow + reveal animations. */
+@keyframes seed-grow {
+  from { opacity: 0; transform: translateY(10px) scale(0.5); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes seed-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.seed-reveal { animation: seed-reveal 0.5s ease 0.15s both; }
 
 /* Gentle nudge inviting the drag; fades out once dragging begins. */
 @keyframes seed-nudge {
