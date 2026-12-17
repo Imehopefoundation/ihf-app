@@ -4,6 +4,7 @@ import { buttonClasses } from "@/components/ui/Button";
 import { Section, Eyebrow, Scripture } from "@/components/site/primitives";
 import { SupporterSignup } from "@/components/site/SupporterSignup";
 import { SwipeToGive } from "@/components/site/SwipeToGive";
+import { paystackGiveUrl } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "Give",
@@ -18,6 +19,9 @@ const OUTCOMES = [
 ];
 
 export default function GivePage() {
+  const paystack = paystackGiveUrl();
+  const giveHref = paystack ?? "#give-options";
+
   return (
     <>
       {/* The giving moment: swipe to open the way for a young person. */}
@@ -35,7 +39,7 @@ export default function GivePage() {
           </p>
 
           <div className="mx-auto mt-8 max-w-xl text-left">
-            <SwipeToGive />
+            <SwipeToGive giveHref={giveHref} />
           </div>
 
           <ul className="mx-auto mt-10 grid max-w-xl gap-4 text-left sm:grid-cols-3">
@@ -67,18 +71,44 @@ export default function GivePage() {
             grudgingly, or of necessity: for God loveth a cheerful giver.
           </Scripture>
           <div className="rounded-[var(--radius-lg)] border border-cream-200 bg-cream-100 p-8">
-            <h2 className="text-lg font-semibold text-forest">
-              Online giving is being prepared
-            </h2>
-            <p className="mt-3 text-sm text-ink-soft">
-              We are setting up secure online giving with private receipts. Until
-              it opens, please contact us and our finance team will share the
-              appropriate ways to give. Gifts are recorded privately and are never
-              used for public recognition.
-            </p>
-            <Link href="/contact" className={`${buttonClasses("give", "md")} mt-6`}>
-              Ask about giving
-            </Link>
+            {paystack ? (
+              <>
+                <h2 className="text-lg font-semibold text-forest">
+                  Give securely with Paystack
+                </h2>
+                <p className="mt-3 text-sm text-ink-soft">
+                  Your gift is processed securely by Paystack (card, bank
+                  transfer or USSD). We never see or store your card details.
+                  Gifts are recorded privately and are never used for public
+                  recognition.
+                </p>
+                <a
+                  href={paystack}
+                  rel="noopener noreferrer"
+                  className={`${buttonClasses("give", "md")} mt-6`}
+                >
+                  Give now &rarr;
+                </a>
+              </>
+            ) : (
+              <>
+                <h2 className="text-lg font-semibold text-forest">
+                  Online giving is being prepared
+                </h2>
+                <p className="mt-3 text-sm text-ink-soft">
+                  We are setting up secure online giving with private receipts.
+                  Until it opens, please contact us and our finance team will
+                  share the appropriate ways to give. Gifts are recorded
+                  privately and are never used for public recognition.
+                </p>
+                <Link
+                  href="/contact"
+                  className={`${buttonClasses("give", "md")} mt-6`}
+                >
+                  Ask about giving
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </Section>

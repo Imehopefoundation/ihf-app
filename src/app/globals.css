@@ -268,3 +268,74 @@
 .sway-scene[data-done="true"] .sway-caption { opacity: 1; transform: none; }
 .sway-caption-title { display: block; font-weight: 600; }
 .sway-caption-sub { display: block; margin-top: 0.15rem; font-size: 0.85rem; color: rgba(251, 248, 241, 0.75); }
+
+/* Layering + the richer finish (glow, light-burst, thank-you, slow reveal). */
+.sway-photo { z-index: 0; }
+.sway-door { z-index: 2; }
+.sway-seam,
+.sway-handle { z-index: 3; }
+.sway-caption { z-index: 5; }
+
+/* A warm glow grows in the gap as the doors part, and settles on completion. */
+.sway-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(45% 60% at 50% 50%, rgba(217, 176, 85, 0.3), transparent 72%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.sway-scene:not([data-open="0"]) .sway-glow { opacity: 0.35; }
+.sway-scene[data-done="true"] .sway-glow { opacity: 0.55; }
+
+/* At the finish the doors ease fully open, so the reveal feels deliberate. */
+.sway-scene[data-done="true"] .sway-door {
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* A single warm light-burst at the moment the way opens. */
+.sway-rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  width: 150%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0.3);
+  background: radial-gradient(circle, rgba(249, 232, 178, 0.6), rgba(217, 176, 85, 0.14) 36%, transparent 62%);
+  opacity: 0;
+  pointer-events: none;
+}
+.sway-scene[data-done="true"] .sway-rays {
+  animation: sway-burst 1s ease-out 0.1s both;
+}
+@keyframes sway-burst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  40% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.15); }
+}
+
+/* "Thank you", rising with the reveal — reads with the "I HAVE HOPE" shirt. */
+.sway-thanks {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  z-index: 5;
+  transform: translateX(-50%) translateY(-6px);
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background: var(--color-give);
+  color: var(--color-night);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease 0.55s, transform 0.5s ease 0.55s;
+}
+.sway-scene[data-done="true"] .sway-thanks {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

@@ -108,3 +108,29 @@ export function cronSecret(): string | null {
 export function siteUrl(): string {
   return process.env.NEXT_SITE_URL ?? "https://imehopefoundation.org";
 }
+
+/**
+ * The foundation's hosted Paystack giving page (e.g. a Paystack Payment Page),
+ * or null when not configured. We deliberately link OUT to a Paystack-hosted
+ * page rather than handle cards ourselves: Paystack keeps the page PCI-compliant
+ * and we never touch or store card data (CLAUDE.md). Validated here so a
+ * misconfigured value can never redirect donors to an arbitrary host.
+ *   NEXT_PAYSTACK_GIVE_URL  e.g. https://paystack.com/pay/ime-hope-foundation
+ */
+const PAYSTACK_HOSTS = ["paystack.com", "paystack.shop", "paystack.co"];
+
+export function paystackGiveUrl(): string | null {
+  const raw = process.env.NEXT_PAYSTACK_GIVE_URL;
+  if (!raw) return null;
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return null;
+  }
+  const host = url.hostname.toLowerCase();
+  const ok =
+    url.protocol === "https:" &&
+    PAYSTACK_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+  return ok ? url.toString() : null;
+}

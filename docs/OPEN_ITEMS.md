@@ -35,6 +35,20 @@ photography when available by dropping files at the same paths.
   brief. The brief's **logo** and **imagery**
   rules still apply (approved SVG logos only; consented photography only).
 
+## Giving — Paystack hosted page (2026-12-17) [CONFIRM link]
+The Give page's swipe and the giving card now send donors straight to a hosted
+**Paystack Payment Page** when `NEXT_PAYSTACK_GIVE_URL` is set (validated to a
+Paystack host in `src/lib/env.ts`). We link OUT to Paystack's page rather than
+handling cards ourselves, so the app never sees or stores card data (CLAUDE.md
+"never store card data"; no webhook/keys needed for this model).
+- **[CONFIRM]** the foundation's real Payment Page URL, then set
+  `NEXT_PAYSTACK_GIVE_URL` in Vercel. Until set, the page shows the "ask about
+  giving" fallback — nothing breaks.
+- Create it: Paystack dashboard > Payment Pages (enable a custom/"donor decides"
+  amount). A later phase could move to a full server-side API integration
+  (initialise + verify + idempotent webhook) if private in-app receipts are
+  wanted; that needs the secret key and the payments security rules in CLAUDE.md.
+
 ## Security audit follow-ups (2026-12-17) [VERIFY before launch]
 Full security audit performed 2026-12-17 (see `docs/SECURITY.md`). Posture is
 strong; items still open:

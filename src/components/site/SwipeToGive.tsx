@@ -27,7 +27,8 @@ import { buttonClasses } from "@/components/ui/Button";
 
 const STEPS = 10;
 
-export function SwipeToGive() {
+export function SwipeToGive({ giveHref }: { giveHref: string }) {
+  const isExternal = /^https?:/i.test(giveHref);
   const sceneRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLAnchorElement>(null);
   const draggingRef = useRef(false);
@@ -130,14 +131,17 @@ export function SwipeToGive() {
           priority
           className="sway-photo"
         />
+        <span className="sway-glow" aria-hidden="true" />
         <span className="sway-veil" aria-hidden="true" />
         <span className="sway-door sway-door-l" aria-hidden="true" />
         <span className="sway-door sway-door-r" aria-hidden="true" />
         <span className="sway-seam" aria-hidden="true" />
         <span className="sway-handle" aria-hidden="true">
           <span className="sway-handle-icon">&rarr;</span>
-          <span className="sway-handle-text">Swipe to open the way</span>
+          <span className="sway-handle-text">Swipe slowly to open the way</span>
         </span>
+        <span className="sway-rays" aria-hidden="true" />
+        <span className="sway-thanks" aria-hidden="true">Thank you</span>
         <span className="sway-caption" aria-hidden="true">
           <span className="sway-caption-title">You opened the way.</span>
           <span className="sway-caption-sub">
@@ -161,15 +165,21 @@ export function SwipeToGive() {
 
       <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-3">
         {done ? (
-          <a ref={ctaRef} href="#give-options" className={buttonClasses("give", "lg")}>
-            Continue to give &rarr;
+          <a
+            ref={ctaRef}
+            href={giveHref}
+            {...(isExternal ? { rel: "noopener noreferrer" } : {})}
+            className={buttonClasses("give", "lg")}
+          >
+            {isExternal ? "Give now" : "Continue to give"} &rarr;
           </a>
         ) : (
           <a
-            href="#give-options"
+            href={giveHref}
+            {...(isExternal ? { rel: "noopener noreferrer" } : {})}
             className="text-sm text-cream/60 underline underline-offset-4 hover:text-cream"
           >
-            Prefer to just give? Give here
+            {isExternal ? "Prefer to just give? Give now" : "Prefer to just give? Give here"}
           </a>
         )}
         <span className="text-xs text-cream/50">
