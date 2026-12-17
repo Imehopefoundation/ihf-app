@@ -110,3 +110,96 @@
     color: var(--color-gold);
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * "Plant a seed" give gesture (src/components/site/PlantASeed.tsx).
+ * A native <input type="range"> is used so the thumb is dragged by the browser:
+ * no JS-set inline transforms, which the strict production CSP would block.
+ * All styling lives here in the stylesheet (served from 'self'), so it is
+ * CSP-safe. Motion is gated by the global prefers-reduced-motion rule above.
+ * ------------------------------------------------------------------------- */
+.seed-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 56px;
+  margin: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y; /* let the page scroll vertically; we drive the thumb horizontally */
+}
+.seed-range:active { cursor: grabbing; }
+
+/* Track */
+.seed-range::-webkit-slider-runnable-track {
+  height: 56px;
+  border-radius: 9999px;
+  background:
+    linear-gradient(90deg, rgba(194, 145, 47, 0.14), rgba(194, 145, 47, 0.04));
+  border: 1px solid rgba(217, 176, 85, 0.35);
+}
+.seed-range::-moz-range-track {
+  height: 56px;
+  border-radius: 9999px;
+  background:
+    linear-gradient(90deg, rgba(194, 145, 47, 0.14), rgba(194, 145, 47, 0.04));
+  border: 1px solid rgba(217, 176, 85, 0.35);
+}
+.seed-range::-moz-range-progress {
+  height: 56px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--color-give-dark), var(--color-give));
+}
+
+/* Thumb — the seed */
+.seed-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  margin-top: 5px; /* centre the 44px seed in the 56px track */
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, var(--color-gold-soft), var(--color-give) 55%, var(--color-give-dark));
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  cursor: grab;
+}
+.seed-range::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, var(--color-gold-soft), var(--color-give) 55%, var(--color-give-dark));
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  cursor: grab;
+}
+.seed-range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-gold-soft);
+  outline-offset: 3px;
+}
+.seed-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-gold-soft);
+  outline-offset: 3px;
+}
+
+/* Gentle nudge inviting the drag; fades out once dragging begins. */
+@keyframes seed-nudge {
+  0%, 100% { transform: translateX(0); opacity: 0.75; }
+  50% { transform: translateX(4px); opacity: 1; }
+}
+.seed-hint { animation: seed-nudge 1.8s ease-in-out infinite; }
+
+/* The sprout that grows once the seed is planted. */
+@keyframes seed-grow {
+  from { opacity: 0; transform: translateY(10px) scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+.seed-sprout {
+  transform-origin: 50% 100%;
+  animation: seed-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes seed-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.seed-reveal { animation: seed-reveal 0.5s ease 0.15s both; }

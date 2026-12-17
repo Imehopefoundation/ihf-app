@@ -3,6 +3,7 @@ import Link from "next/link";
 import { buttonClasses } from "@/components/ui/Button";
 import { Section, Eyebrow, SectionTitle, Lead, Scripture } from "@/components/site/primitives";
 import { SupporterSignup } from "@/components/site/SupporterSignup";
+import { PlantASeed } from "@/components/site/PlantASeed";
 
 export const metadata: Metadata = {
   title: "Give",
@@ -12,7 +13,11 @@ export const metadata: Metadata = {
 export default function GivePage() {
   return (
     <>
-      <Section tone="cream" className="pt-16">
+      <Section tone="night">
+        <PlantASeed />
+      </Section>
+
+      <Section tone="cream">
         <Eyebrow>Give</Eyebrow>
         <SectionTitle>Giving as an act of stewardship.</SectionTitle>
         <Lead>
