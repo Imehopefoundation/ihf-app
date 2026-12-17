@@ -112,148 +112,159 @@
 }
 
 /* ---------------------------------------------------------------------------
- * "Plant a seed" give gesture (src/components/site/PlantASeed.tsx).
- * The visitor taps the earth to plant seeds into fixed spots; each sprouts.
- * Inspired by Plant-for-the-Planet's "plant, then give" interaction.
- * Spot positions are fixed CSS classes (no JS-set inline coordinates, which the
- * strict production CSP would block); planting only toggles a class. All styling
- * lives here (served from 'self'). Motion is gated by the global
- * prefers-reduced-motion rule above.
+ * "Open the way" — swipe-to-give (src/components/site/SwipeToGive.tsx).
+ * Inspired by MISEREOR's "The Social Swipe": the visitor's own swipe performs
+ * the giving. Here the swipe parts two doors to reveal a young person, then
+ * carries on to give.
+ *
+ * CSP-safe: the swipe sets a bucketed data-open attribute (0..10) and classes
+ * only — never JS-set inline styles, which the strict production CSP blocks.
+ * Each bucket's door positions are defined here (served from 'self'). Motion is
+ * gated by the global prefers-reduced-motion rule above.
  * ------------------------------------------------------------------------- */
-/* The scene the visitor taps: dark sky over a band of soil. It is a <button>
- * for keyboard and screen-reader use. */
-.grove-scene {
+.sway-scene {
   position: relative;
-  display: block;
   width: 100%;
-  height: 190px;
+  aspect-ratio: 16 / 10;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  cursor: pointer;
-  text-align: center;
-  border: 1px solid rgba(217, 176, 85, 0.18);
-  background:
-    radial-gradient(95% 70% at 50% 6%, rgba(194, 145, 47, 0.16), transparent 60%),
-    linear-gradient(180deg, #0d0a05 0%, #140f08 54%, #241a0e 54%, #19120a 100%);
+  border: 1px solid rgba(217, 176, 85, 0.25);
+  background: #0a0a0a;
+  cursor: grab;
+  touch-action: pan-y; /* vertical page scroll still works; we own horizontal */
+  user-select: none;
+  -webkit-user-select: none;
 }
-.grove-scene:disabled { cursor: default; }
-.grove-scene:focus-visible { outline: 2px solid var(--color-gold-soft); outline-offset: 3px; }
+.sway-scene:active { cursor: grabbing; }
+.sway-scene:focus-visible { outline: 2px solid var(--color-gold-soft); outline-offset: 3px; }
 
-/* The band of soil along the bottom. */
-.grove-soil {
+/* The reward photo behind the doors. */
+.sway-photo {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 46%;
-  background:
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 11px),
-    linear-gradient(180deg, #2c2012, #140d07);
-  box-shadow: inset 0 5px 12px rgba(0, 0, 0, 0.5);
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
 }
 
-/* Invitation to tap; fades after the first seed. */
-.grove-hint {
+/* A soft veil so the closed doors read as the focus; lifts once opened. */
+.sway-veil {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 40%;
-  transform: translateY(-50%);
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: rgba(251, 248, 241, 0.62);
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.2), rgba(10, 10, 10, 0.5));
+  opacity: 1;
+  transition: opacity 0.5s ease;
   pointer-events: none;
 }
+.sway-scene[data-done="true"] .sway-veil { opacity: 0; }
 
-/* Planting spots — fixed positions so no inline coordinates are needed. */
-.seed-spot {
+/* Two door leaves that part under the swipe (slight overlap at the seam). */
+.sway-door {
   position: absolute;
-  width: 56px;
-  height: 96px;
-  margin-left: -28px; /* centre on the left% below */
+  top: 0;
+  height: 100%;
+  width: 52%;
+  background: linear-gradient(180deg, #181818, #0b0b0b);
+  transition: transform 0.12s ease-out;
+  will-change: transform;
+}
+.sway-door-l { left: 0; box-shadow: inset -1px 0 0 rgba(217, 176, 85, 0.4); }
+.sway-door-r { right: 0; box-shadow: inset 1px 0 0 rgba(217, 176, 85, 0.4); }
+
+/* Bucketed opening, 0 (closed) .. 10 (fully parted). */
+.sway-scene[data-open="0"] .sway-door-l { transform: translateX(0); }
+.sway-scene[data-open="1"] .sway-door-l { transform: translateX(-10%); }
+.sway-scene[data-open="2"] .sway-door-l { transform: translateX(-20%); }
+.sway-scene[data-open="3"] .sway-door-l { transform: translateX(-30%); }
+.sway-scene[data-open="4"] .sway-door-l { transform: translateX(-40%); }
+.sway-scene[data-open="5"] .sway-door-l { transform: translateX(-50%); }
+.sway-scene[data-open="6"] .sway-door-l { transform: translateX(-60%); }
+.sway-scene[data-open="7"] .sway-door-l { transform: translateX(-70%); }
+.sway-scene[data-open="8"] .sway-door-l { transform: translateX(-80%); }
+.sway-scene[data-open="9"] .sway-door-l { transform: translateX(-90%); }
+.sway-scene[data-open="10"] .sway-door-l { transform: translateX(-100%); }
+.sway-scene[data-open="0"] .sway-door-r { transform: translateX(0); }
+.sway-scene[data-open="1"] .sway-door-r { transform: translateX(10%); }
+.sway-scene[data-open="2"] .sway-door-r { transform: translateX(20%); }
+.sway-scene[data-open="3"] .sway-door-r { transform: translateX(30%); }
+.sway-scene[data-open="4"] .sway-door-r { transform: translateX(40%); }
+.sway-scene[data-open="5"] .sway-door-r { transform: translateX(50%); }
+.sway-scene[data-open="6"] .sway-door-r { transform: translateX(60%); }
+.sway-scene[data-open="7"] .sway-door-r { transform: translateX(70%); }
+.sway-scene[data-open="8"] .sway-door-r { transform: translateX(80%); }
+.sway-scene[data-open="9"] .sway-door-r { transform: translateX(90%); }
+.sway-scene[data-open="10"] .sway-door-r { transform: translateX(100%); }
+
+/* The gold seam down the middle — the "slot" you swipe through. */
+.sway-seam {
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(180deg, transparent, var(--color-gold-soft), transparent);
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.sway-scene:not([data-open="0"]) .sway-seam { opacity: 0; }
+
+/* The invitation to swipe; fades as soon as parting begins. */
+.sway-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(251, 248, 241, 0.92);
+  text-align: center;
   pointer-events: none;
-}
-.seed-spot-center { left: 50%; bottom: 14px; }
-
-/* The single resting seed shown before it is pressed. */
-.seed-seed {
-  position: absolute;
-  bottom: 7px;
-  width: 22px;
-  height: 26px;
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  background: radial-gradient(circle at 36% 30%, #F2DC92, var(--color-give) 55%, var(--color-give-dark));
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.45);
-  transition: opacity 0.25s ease;
-}
-.seed-spot.is-planted .seed-seed { opacity: 0; }
-
-/* The little mound shown before a spot is planted. */
-.seed-mound {
-  position: absolute;
-  bottom: 0;
-  width: 26px;
-  height: 10px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 25%, #3a2a17, #170f07);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.06);
+  opacity: 1;
   transition: opacity 0.3s ease;
 }
-.seed-spot.is-planted .seed-mound { opacity: 0; }
+.sway-scene:not([data-open="0"]) .sway-handle { opacity: 0; }
+.sway-handle-text {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.sway-handle-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(217, 176, 85, 0.5);
+  background: rgba(176, 125, 34, 0.18);
+  font-size: 1.1rem;
+  animation: sway-nudge 1.8s ease-in-out infinite;
+}
+@keyframes sway-nudge {
+  0%, 100% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+}
 
-/* The plant that grows when the spot is planted. */
-.seed-plant {
-  position: relative;
-  width: 40px;
-  height: 72px;
-  transform: scale(0); /* hidden until planted */
-  transform-origin: 50% 100%;
+/* The reveal caption, shown once the way is open. */
+.sway-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.1rem 1.25rem;
+  background: linear-gradient(180deg, transparent, rgba(10, 10, 10, 0.8));
+  color: var(--color-cream);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease 0.15s, transform 0.45s ease 0.15s;
+  pointer-events: none;
 }
-.seed-spot.is-planted .seed-plant {
-  animation: seed-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Gentle nudge inviting the tap; fades once planting begins. */
-@keyframes seed-nudge {
-  0%, 100% { transform: translateY(-50%) translateX(0); opacity: 0.75; }
-  50% { transform: translateY(-50%) translateX(4px); opacity: 1; }
-}
-.seed-hint { animation: seed-nudge 1.8s ease-in-out infinite; }
-
-/* The grow + reveal animations. */
-@keyframes seed-grow {
-  from { opacity: 0; transform: translateY(10px) scale(0.5); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes seed-reveal {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
-.seed-reveal { animation: seed-reveal 0.5s ease 0.15s both; }
-
-/* Gentle nudge inviting the drag; fades out once dragging begins. */
-@keyframes seed-nudge {
-  0%, 100% { transform: translateX(0); opacity: 0.75; }
-  50% { transform: translateX(4px); opacity: 1; }
-}
-.seed-hint { animation: seed-nudge 1.8s ease-in-out infinite; }
-
-/* The sprout that grows once the seed is planted. */
-@keyframes seed-grow {
-  from { opacity: 0; transform: translateY(10px) scale(0.6); }
-  to { opacity: 1; transform: none; }
-}
-.seed-sprout {
-  transform-origin: 50% 100%;
-  animation: seed-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes seed-reveal {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
-.seed-reveal { animation: seed-reveal 0.5s ease 0.15s both; }
+.sway-scene[data-done="true"] .sway-caption { opacity: 1; transform: none; }
+.sway-caption-title { display: block; font-weight: 600; }
+.sway-caption-sub { display: block; margin-top: 0.15rem; font-size: 0.85rem; color: rgba(251, 248, 241, 0.75); }
