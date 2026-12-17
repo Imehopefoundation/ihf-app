@@ -8,18 +8,21 @@ const PROGRAMMES = [
   {
     eyebrow: "Our flagship programme",
     title: "Technical Capacity Building",
+    href: "/programmes#technical-capacity-building",
     body:
       "Faith-rooted masterclasses in AI, Fashion Design and Content Production that build real, future-ready capacity. IHF covers tools, materials, data and transport for active mentees.",
   },
   {
     eyebrow: "Learning anchored in faith",
     title: "Education & Scholarships",
+    href: "/programmes#education",
     body:
       "We walk alongside scholarship students with full support, hold them to a shared benchmark, and welcome them into church and community as they grow.",
   },
   {
     eyebrow: "Dignity, partnership and stewardship",
     title: "Welfare & Support",
+    href: "/programmes#welfare-support",
     body:
       "Standing with members through small, practical projects that meet real need, with help given as dignity, never charity.",
   },
@@ -69,26 +72,33 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* Programmes preview */}
+      {/* Programmes preview — a list; each row links to its full write-up */}
       <Section tone="cream">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <Eyebrow>Our programmes</Eyebrow>
-            <SectionTitle>Three mission expressions</SectionTitle>
-          </div>
-          <Link href="/programmes" className="text-sm font-semibold text-forest hover:underline">
-            All programmes →
-          </Link>
-        </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <Eyebrow>Our programmes</Eyebrow>
+        <SectionTitle>Three mission expressions</SectionTitle>
+        <ul className="mt-10 border-t border-cream-200">
           {PROGRAMMES.map((p) => (
-            <article key={p.title} className="rounded-[var(--radius-lg)] border border-cream-200 bg-white p-6">
-              <p className="text-[0.7rem] font-semibold uppercase tracking-widest text-gold">{p.eyebrow}</p>
-              <h3 className="mt-2 text-xl font-semibold text-forest">{p.title}</h3>
-              <p className="mt-3 text-sm text-ink-soft">{p.body}</p>
-            </article>
+            <li key={p.title} className="border-b border-cream-200">
+              <Link
+                href={p.href}
+                className="group flex items-center gap-6 py-7 transition-colors hover:bg-white/50"
+              >
+                <div className="flex-1">
+                  <p className="text-[0.7rem] font-semibold uppercase tracking-widest text-gold">{p.eyebrow}</p>
+                  <h3 className="mt-1 text-xl font-semibold text-forest sm:text-2xl">{p.title}</h3>
+                  <p className="mt-2 max-w-2xl text-sm text-ink-soft">{p.body}</p>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-forest/25 text-lg text-forest transition-all group-hover:bg-forest group-hover:text-cream"
+                >
+                  →
+                </span>
+                <span className="sr-only">Read about {p.title}</span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
 
       {/* Five pillars — interactive selector (tap a pillar to see its scripture) */}
