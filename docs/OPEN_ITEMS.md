@@ -35,6 +35,19 @@ photography when available by dropping files at the same paths.
   brief. The brief's **logo** and **imagery**
   rules still apply (approved SVG logos only; consented photography only).
 
+## Security audit follow-ups (2026-12-17) [VERIFY before launch]
+Full security audit performed 2026-12-17 (see `docs/SECURITY.md`). Posture is
+strong; items still open:
+- **Undeclared transitive deps**: `topojson-client`, `d3-geo` (map) and
+  `server-only` are imported but not in `package.json` — add them explicitly so
+  a clean install can't silently break or drift versions. Left untouched this
+  pass because the map must not be altered without the owner's say-so.
+- **Rate limiter is in-memory** (per instance) — needs a shared store
+  (Upstash/Redis, a paid add-on) before any multi-instance production deploy.
+- **`npm audit` = 0 vulnerabilities** after `npm audit fix` cleared the dev-only
+  advisories (cross-spawn critical + typescript-eslint moderates; none shipped).
+- gitleaks runs in CI but is not installed as a local pre-commit hook here.
+
 ## Imagery placeholders — MUST swap before launch [CONFIRM]
 - **`public/photos/our-story.webp`** (Our Story section, shown across the three
   cylindrical frames): owner-supplied **placeholder** (2026-11-13). This is a

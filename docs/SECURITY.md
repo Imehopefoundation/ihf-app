@@ -112,9 +112,11 @@ is a tracked follow-up (docs/OPEN_ITEMS.md).
 
 ### Dependency-audit policy
 `npm audit --audit-level=high` **blocks** merges. A separate non-blocking full
-audit surfaces moderate/low advisories for tracking. Current known moderates:
-the `typescript-eslint` chain pulled in transitively by `eslint-config-next`
-(dev-only tooling, not shipped to users). Tracked; revisit on upstream release.
+audit surfaces moderate/low advisories for tracking. **2026-12-17 audit:** the
+dev-only advisories (the `typescript-eslint` chain and a transitive `cross-spawn`
+critical — Windows-only, dev tooling, never shipped to users) were cleared with
+`npm audit fix` (lockfile only; no `package.json`/API changes). `npm audit` now
+reports **0 vulnerabilities** (prod and full). Revisit on upstream releases.
 
 ---
 
@@ -236,6 +238,11 @@ pairings exist — OPEN_ITEMS.
 - Backups / PITR and a documented restore test: to be added before launch.
 - Incident response plan (who is called, key rotation, family notification):
   to be written before launch.
+- **Undeclared transitive dependencies** (2026-12-17 audit): `topojson-client`
+  and `d3-geo` (used by the Nigeria/Africa map component) and `server-only` are
+  imported but not listed in `package.json` — they resolve only transitively,
+  which is fragile on a clean install and bypasses the pinned-version / audit
+  policy. Add them as explicit dependencies before launch. — OPEN_ITEMS.
 
 ## 6. Pre-launch
 Run the adversarial final security review in `PROMPTS.md` before any launch.
