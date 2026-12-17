@@ -33,13 +33,6 @@ const CYCLE = [
   { n: "05", title: "Raise the next generation", body: "Become a mentor and multiply what you have received.", highlight: true },
 ];
 
-const INVITATIONS = [
-  { title: "Mentees", body: "Grow in faith, skill and purpose.", cta: "Get in touch", href: "/contact" },
-  { title: "Mentors", body: "Serve by invitation and multiply your gifts.", cta: "Get in touch", href: "/contact" },
-  { title: "Supporters", body: "Give quietly, as an act of stewardship.", cta: "Give", href: "/give" },
-  { title: "Partners", body: "Churches, schools and organisations.", cta: "Start a conversation", href: "/contact" },
-];
-
 export default function Home() {
   return (
     <>
@@ -148,23 +141,6 @@ export default function Home() {
           aggregated results, never estimates or targets presented as
           achievements, and never any individual&apos;s record.
         </p>
-      </Section>
-
-      {/* Invitation */}
-      <Section tone="white">
-        <Eyebrow>An invitation</Eyebrow>
-        <SectionTitle>There is a place for you.</SectionTitle>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {INVITATIONS.map((inv) => (
-            <div key={inv.title} className="flex flex-col rounded-[var(--radius-lg)] border border-cream-200 p-6">
-              <h3 className="font-semibold text-forest">{inv.title}</h3>
-              <p className="mt-2 flex-1 text-sm text-ink-soft">{inv.body}</p>
-              <Link href={inv.href} className="mt-4 text-sm font-semibold text-forest hover:underline">
-                {inv.cta} →
-              </Link>
-            </div>
-          ))}
-        </div>
       </Section>
 
       {/* Closing band — our primary scripture (Job), referenced subtly */}
