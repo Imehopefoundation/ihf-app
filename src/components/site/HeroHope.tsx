@@ -14,14 +14,14 @@ export function HeroHope({ photoSrc }: { photoSrc?: string }) {
     <section className="bg-cream px-4 pt-14 pb-16 sm:pt-16">
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-          <Eyebrow>Faith · Capacity Building · Community</Eyebrow>
+          <Eyebrow>Faith · Financial Literacy · Community</Eyebrow>
           <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl">
             Raising a generation that <span className="text-gold">raises others.</span>
           </h1>
           <p className="mt-5 max-w-xl text-base text-ink-soft">
-            A God-centred foundation awakening the potential of young people
-            across Africa — through faith, capacity building and genuine
-            community — so every life changed goes on to change another.
+            A God-centred foundation equipping young people across Nigeria and
+            Africa — through faith, skills and financial competence — so every
+            life changed goes on to change another.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/give" className={buttonClasses("give", "lg")}>

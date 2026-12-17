@@ -28,39 +28,10 @@ export default function AboutPage() {
         </SectionTitle>
         <Lead>
           IME HOPE FOUNDATION equips individuals across Africa through
-          faith-rooted mentorship, capacity building, education and welfare
+          faith-rooted mentorship, skills development, education and welfare
           support. Everyone we serve is a member — valued, accountable and
           called to multiply.
         </Lead>
-      </Section>
-
-      <Section tone="white">
-        <Eyebrow>Our story</Eyebrow>
-        <SectionTitle className="max-w-3xl">
-          The poverty we set out to break begins in the mind.
-        </SectionTitle>
-        <div className="mt-6 max-w-3xl space-y-4 text-lg text-ink">
-          <p>
-            Across Africa, young people carry the weight of a story told about
-            them — of poverty and of what they supposedly cannot become. The
-            heaviest part of that story is rarely what is lacking on the
-            outside; it is a poverty of the mind that quietly decides the limit
-            before a life has begun.
-          </p>
-          <p>
-            For generations, well-meaning efforts have worked on the outward
-            things — money, schooling, circumstance — and these matter. Yet the
-            inner life, where potential and belief are formed, was too often
-            left untouched, and so the cycle returned.
-          </p>
-          <p>
-            IME HOPE FOUNDATION exists to reach what is within: to renew the
-            mind, awaken God-given potential, and build on the gifts already
-            there. We combine the inner work of faith with the outer work of
-            real capacity — so that each person rises, and in turn raises
-            others. What they receive, they pass on.
-          </p>
-        </div>
       </Section>
 
       <Section tone="white">
