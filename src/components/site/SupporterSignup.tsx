@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { subscribeSupporter, type FormState } from "@/app/(site)/contact/actions";
+import { subscribeSupporter } from "@/app/(site)/contact/actions";
+import { type FormState } from "@/app/(site)/contact/constants";
 import { Field, Input, Checkbox } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
 

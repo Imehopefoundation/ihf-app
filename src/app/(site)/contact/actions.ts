@@ -5,14 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { validate, z, email, personName, messageBody, boundedString } from "@/lib/validation";
 import { defaultRateLimiter, RATE_LIMITS } from "@/lib/security/rate-limit";
 import { logger } from "@/lib/logging/logger";
-
-export interface FormState {
-  status: "idle" | "success" | "error";
-  message?: string;
-  fieldErrors?: Record<string, string[]>;
-}
-
-const CONTACT_TOPICS = ["General", "Mentee application", "Mentor enquiry", "Giving", "Safeguarding", "Partnership"] as const;
+import { CONTACT_TOPICS, type FormState } from "./constants";
 
 const contactSchema = z.object({
   name: personName,
@@ -122,5 +115,3 @@ export async function subscribeSupporter(_prev: FormState, formData: FormData): 
     return { status: "error", message: "Sign-up isn't available just yet. Please try again soon." };
   }
 }
-
-export { CONTACT_TOPICS };

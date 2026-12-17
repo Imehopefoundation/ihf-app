@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { submitContact, CONTACT_TOPICS, type FormState } from "./actions";
+import { submitContact } from "./actions";
+import { CONTACT_TOPICS, type FormState } from "./constants";
 import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
 

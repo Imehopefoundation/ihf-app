@@ -131,18 +131,19 @@ export function PillarsInteractive() {
             </div>
           </div>
 
-          {/* A picture of the pillar in practice (owner-supplied; see OPEN_ITEMS). */}
+          {/* A picture of the pillar in practice (owner-supplied; see OPEN_ITEMS).
+              Explicit width/height (not `fill`) so no inline positioning styles
+              are needed — the strict CSP blocks inline styles. */}
           {PILLAR_IMAGE[pillar.name] && (
-            <div className="mt-6 border-t border-cream-200 pt-6">
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[var(--radius)]">
-                <Image
-                  src={PILLAR_IMAGE[pillar.name].src}
-                  alt={PILLAR_IMAGE[pillar.name].alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 480px"
-                  className="object-cover"
-                />
-              </div>
+            <div className="mt-6 overflow-hidden rounded-[var(--radius)] border-t border-cream-200 pt-6">
+              <Image
+                src={PILLAR_IMAGE[pillar.name].src}
+                alt={PILLAR_IMAGE[pillar.name].alt}
+                width={1200}
+                height={675}
+                sizes="(max-width: 1024px) 100vw, 480px"
+                className="h-auto w-full rounded-[var(--radius)]"
+              />
             </div>
           )}
         </div>
