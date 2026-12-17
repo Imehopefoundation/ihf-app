@@ -27,7 +27,7 @@ export default function GivePage() {
         </Lead>
       </Section>
 
-      <Section tone="white">
+      <Section tone="white" id="give-options" tabIndex={-1} className="scroll-mt-24 outline-none">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <Scripture reference="2 Corinthians 9:7 (KJV)">
             Every man according as he purposeth in his heart, so let him give;

@@ -1,32 +1,27 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
-import Link from "next/link";
-import { buttonClasses } from "@/components/ui/Button";
+import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * "Plant a seed" — a dignified, symbolic giving gesture for the Give page.
+ * "Plant a seed" — a single, symbolic giving press for the Give page.
  *
- * The visitor taps the earth to plant seeds; each one sprouts, and a few taps
- * grow a small grove — "one seed, passed on, becomes many." Completing it
- * reveals Job 14:9 and the foundation's core message, then leads to the real
- * giving step. Inspired by Plant-for-the-Planet's "plant, then give" flow.
+ * One press plants a seed; it buds (a brief moment, Job 14:9 — "it will bud and
+ * put forth shoots"), then the page carries the visitor on to the giving step.
+ * No multi-step game and no second button: the press itself is the commitment.
  *
- * Deliberately private (CLAUDE.md / Matthew 6:3): no amounts, no donor wall, no
- * public recognition — emotional framing, not a payment widget. Online payments
- * are not wired yet, so completing it leads to the "ask about giving" step.
+ * Deliberately private (CLAUDE.md / Matthew 6:3): no amounts, no donor wall.
+ * Online payments are not wired yet, so "giving" is the giving options section
+ * (#give-options) further down the page; when a processor is added, point the
+ * continue step at checkout instead.
  *
- * CSP-safe: the scene is a <button> (works for pointer, touch and keyboard) and
- * planting only toggles a class on a spot whose position is fixed in CSS — no
- * JS-set inline styles, which the production CSP blocks. Motion is respected
- * via the global reduced-motion rule.
+ * CSP-safe: a <button> (pointer, touch, keyboard); pressing only toggles a
+ * class on a spot positioned in CSS, then scrolls — no JS-set inline styles,
+ * which the production CSP blocks. Reduced motion skips the animation and the
+ * smooth scroll.
  */
 
-// x-fractions of each planting spot; must match .seed-spot-N in globals.css so a
-// tap can be matched to its nearest open spot.
-const SPOT_X = [0.14, 0.31, 0.5, 0.69, 0.86];
-const TOTAL = SPOT_X.length;
+const CONTINUE_DELAY = 950; // let the seed bud before moving on
 
 function Sprout() {
   return (
@@ -45,39 +40,30 @@ function Sprout() {
 }
 
 export function PlantASeed() {
-  const [planted, setPlanted] = useState<boolean[]>(() => Array(TOTAL).fill(false));
-  const [done, setDone] = useState(false);
-  const groundRef = useRef<HTMLButtonElement>(null);
+  const [planted, setPlanted] = useState(false);
   const headingId = useId();
 
-  const count = planted.filter(Boolean).length;
-
-  function plantSpot(index: number) {
-    setPlanted((prev) => {
-      if (prev[index]) return prev;
-      const next = [...prev];
-      next[index] = true;
-      if (next.every(Boolean)) {
-        // let the last sprout settle, then reveal the giving step
-        window.setTimeout(() => setDone(true), 900);
-      }
-      return next;
-    });
+  function prefersReducedMotion() {
+    return (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true
+    );
   }
 
-  function handlePlant(e: React.MouseEvent<HTMLButtonElement>) {
-    if (done) return;
-    const rect = groundRef.current?.getBoundingClientRect();
-    // clientX is 0 for keyboard activation — then just plant the next open spot.
-    const frac =
-      rect && rect.width && e.clientX ? (e.clientX - rect.left) / rect.width : null;
+  function continueToGiving() {
+    const target = document.getElementById("give-options");
+    if (!target) return;
+    target.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "start",
+    });
+    (target as HTMLElement).focus?.({ preventScroll: true });
+  }
 
-    const open = SPOT_X.map((x, i) => ({ x, i })).filter(({ i }) => !planted[i]);
-    if (open.length === 0) return;
-    if (frac != null) {
-      open.sort((a, b) => Math.abs(a.x - frac) - Math.abs(b.x - frac));
-    }
-    plantSpot(open[0].i);
+  function handlePress() {
+    if (planted) return;
+    setPlanted(true);
+    window.setTimeout(continueToGiving, prefersReducedMotion() ? 0 : CONTINUE_DELAY);
   }
 
   return (
@@ -87,90 +73,50 @@ export function PlantASeed() {
         id={headingId}
         className="mt-3 text-3xl font-semibold tracking-tight text-cream sm:text-4xl"
       >
-        {done ? "Your grove is planted." : "Plant a seed"}
+        Plant a seed
       </h2>
-      {!done && (
-        <p className="mx-auto mt-4 max-w-md text-cream/75">
-          Giving here is like planting. Tap the earth to plant — one seed, passed
-          on, becomes many.
-        </p>
-      )}
-
-      <button
-        ref={groundRef}
-        type="button"
-        onClick={handlePlant}
-        disabled={done}
-        className="grove-scene mt-8"
-        aria-label={
-          done
-            ? "Your grove is planted"
-            : `Plant a seed. ${count} of ${TOTAL} planted. Press to plant another.`
-        }
-      >
-        <span className="grove-soil" aria-hidden="true" />
-        {planted.map((isPlanted, i) => (
-          <span
-            key={i}
-            className={cn("seed-spot", `seed-spot-${i}`, isPlanted && "is-planted")}
-            aria-hidden="true"
-          >
-            <span className="seed-mound" />
-            <span className="seed-plant">
-              <Sprout />
-            </span>
-          </span>
-        ))}
-        {!done && count === 0 && (
-          <span className="grove-hint seed-hint" aria-hidden="true">
-            Tap the soil to plant →
-          </span>
-        )}
-      </button>
-
-      {/* progress dots */}
-      {!done && (
-        <div
-          className="mt-4 flex items-center justify-center gap-2"
-          aria-hidden="true"
-        >
-          {planted.map((p, i) => (
-            <span
-              key={i}
-              className={cn(
-                "h-1.5 w-1.5 rounded-full transition-colors",
-                p ? "bg-give" : "bg-cream/25",
-              )}
-            />
-          ))}
-        </div>
-      )}
-      <p className="sr-only" role="status" aria-live="polite">
-        {count} of {TOTAL} seeds planted
+      <p className="mx-auto mt-4 max-w-md text-cream/75">
+        Giving here is like planting. Press to plant your seed, and go on to give.
       </p>
 
-      {!done ? (
-        <Link
-          href="/contact"
-          className="mt-5 inline-block text-sm text-cream/60 underline underline-offset-4 hover:text-cream"
+      <button
+        type="button"
+        onClick={handlePress}
+        className="grove-scene mt-8"
+        aria-label="Plant your seed and continue to give"
+      >
+        <span className="grove-soil" aria-hidden="true" />
+        <span
+          className={cn("seed-spot seed-spot-center", planted && "is-planted")}
+          aria-hidden="true"
         >
-          Prefer not to? Give here
-        </Link>
-      ) : (
-        <div className="seed-reveal mt-7">
-          <blockquote className="mx-auto max-w-md font-display text-lg leading-relaxed text-cream/90">
-            “Yet at the scent of water it will bud and put forth shoots like a
-            plant.”
-          </blockquote>
-          <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-gold-soft">
-            Job 14:9 (KJV)
-          </p>
-          <p className="mt-6 text-cream/80">What you receive, you pass on.</p>
-          <Link href="/contact" className={cn(buttonClasses("give", "lg"), "mt-6")}>
-            Ask about giving
-          </Link>
-        </div>
-      )}
+          <span className="seed-mound" />
+          <span className="seed-seed" />
+          <span className="seed-plant">
+            <Sprout />
+          </span>
+        </span>
+        <span
+          className={cn(
+            "grove-hint seed-hint transition-opacity duration-300",
+            planted && "opacity-0",
+          )}
+          aria-hidden="true"
+        >
+          Press to plant &amp; give →
+        </span>
+      </button>
+
+      <a
+        href="#give-options"
+        className="mt-5 inline-block text-sm text-cream/60 underline underline-offset-4 hover:text-cream"
+      >
+        Prefer not to? Give here
+      </a>
+
+      <p className="sr-only" role="status" aria-live="polite">
+        {planted ? "Seed planted. Taking you to the giving options." : ""}
+      </p>
     </div>
   );
 }

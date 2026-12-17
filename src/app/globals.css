@@ -126,7 +126,7 @@
   position: relative;
   display: block;
   width: 100%;
-  height: 230px;
+  height: 190px;
   border-radius: var(--radius-lg);
   overflow: hidden;
   cursor: pointer;
@@ -178,14 +178,20 @@
   justify-content: center;
   pointer-events: none;
 }
-.seed-spot-0 { left: 14%; bottom: 8px; }
-.seed-spot-1 { left: 31%; bottom: 30px; }
-.seed-spot-2 { left: 50%; bottom: 4px; }
-.seed-spot-3 { left: 69%; bottom: 26px; }
-.seed-spot-4 { left: 86%; bottom: 12px; }
-/* spots set further back read smaller, for depth */
-.seed-spot-1 .seed-plant,
-.seed-spot-3 .seed-plant { width: 32px; height: 58px; }
+.seed-spot-center { left: 50%; bottom: 14px; }
+
+/* The single resting seed shown before it is pressed. */
+.seed-seed {
+  position: absolute;
+  bottom: 7px;
+  width: 22px;
+  height: 26px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 36% 30%, #F2DC92, var(--color-give) 55%, var(--color-give-dark));
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  transition: opacity 0.25s ease;
+}
+.seed-spot.is-planted .seed-seed { opacity: 0; }
 
 /* The little mound shown before a spot is planted. */
 .seed-mound {
