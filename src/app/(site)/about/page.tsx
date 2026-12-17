@@ -28,7 +28,7 @@ export default function AboutPage() {
         </SectionTitle>
         <Lead>
           IME HOPE FOUNDATION equips individuals across Africa through
-          faith-rooted mentorship, skills development, education and welfare
+          faith-rooted mentorship, capacity building, education and welfare
           support. Everyone we serve is a member — valued, accountable and
           called to multiply.
         </Lead>

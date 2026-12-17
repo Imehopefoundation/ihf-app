@@ -22,7 +22,7 @@ const FAQ = [
   },
   {
     q: "Is there a cost to join a programme?",
-    a: "No. For active mentees in Skills Development, IHF covers tools, materials, data and transport so cost is never a barrier.",
+    a: "No. For active mentees in Technical Capacity Building, IHF covers tools, materials, data and transport so cost is never a barrier.",
   },
   {
     q: "How is my personal information protected?",

@@ -28,10 +28,12 @@ export function OurStory({ photoSrc }: { photoSrc?: string }) {
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-2">
           <div>
             <blockquote className="text-xl leading-relaxed text-ink sm:text-2xl">
-              “IME HOPE FOUNDATION exists to raise a generation that rises by
-              raising others — equipping young people across Nigeria and Africa
-              through faith, skills and financial competence, and walking with
-              each member in dignity. What they receive, they pass on.”
+              “Lasting change does not begin with what a person lacks on the
+              outside. It begins within. Across Africa, too many young people
+              carry a quiet poverty of the mind, while past efforts mend only
+              outward things. IME HOPE FOUNDATION exists for that inner work,
+              building on the gifts already there, so that each person rises and
+              lifts another. What they receive, they pass on.”
             </blockquote>
             <Link href="/about" className={`${buttonClasses("primary", "md")} mt-8`}>
               Discover our story
