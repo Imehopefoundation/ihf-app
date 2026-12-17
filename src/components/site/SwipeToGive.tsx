@@ -141,11 +141,22 @@ export function SwipeToGive({ giveHref }: { giveHref: string }) {
           <span className="sway-handle-text">Swipe slowly to open the way</span>
         </span>
         <span className="sway-rays" aria-hidden="true" />
-        <span className="sway-thanks" aria-hidden="true">Thank you</span>
+        <span className="sway-thanks" aria-hidden="true">Thank you!</span>
+        {/* The boy, isolated onto his own layer, so "Thank you" sits BEHIND him
+            (he overlaps it). Aligned exactly over the background photo. */}
+        <Image
+          src="/photos/hero-hope-cutout.webp"
+          alt=""
+          aria-hidden="true"
+          width={1200}
+          height={655}
+          sizes="(max-width: 1024px) 100vw, 576px"
+          className="sway-fg"
+        />
         <span className="sway-caption" aria-hidden="true">
           <span className="sway-caption-title">You opened the way.</span>
           <span className="sway-caption-sub">
-            A young person steps forward — because you gave.
+            I step forward because you gave.
           </span>
         </span>
       </div>

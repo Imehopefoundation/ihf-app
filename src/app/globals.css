@@ -269,18 +269,35 @@
 .sway-caption-title { display: block; font-weight: 600; }
 .sway-caption-sub { display: block; margin-top: 0.15rem; font-size: 0.85rem; color: rgba(251, 248, 241, 0.75); }
 
-/* Layering + the richer finish (glow, light-burst, thank-you, slow reveal). */
+/* Layering. "Thank you" (z2) sits between the background photo (z0) and the
+   boy cut-out (z3), so the boy overlaps the word. The veil and doors sit above
+   the boy so the whole scene stays hidden/dim until it opens. */
 .sway-photo { z-index: 0; }
-.sway-door { z-index: 2; }
+.sway-glow { z-index: 1; }
+.sway-thanks { z-index: 2; }
+.sway-fg { z-index: 3; }
+.sway-veil { z-index: 4; }
+.sway-door { z-index: 5; }
 .sway-seam,
-.sway-handle { z-index: 3; }
-.sway-caption { z-index: 5; }
+.sway-handle { z-index: 6; }
+.sway-rays { z-index: 7; }
+.sway-caption { z-index: 8; }
+
+/* The boy on his own layer, aligned exactly over the background photo. */
+.sway-fg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  pointer-events: none;
+}
 
 /* A warm glow grows in the gap as the doors part, and settles on completion. */
 .sway-glow {
   position: absolute;
   inset: 0;
-  z-index: 1;
   pointer-events: none;
   background: radial-gradient(45% 60% at 50% 50%, rgba(217, 176, 85, 0.3), transparent 72%);
   opacity: 0;
@@ -299,7 +316,6 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  z-index: 4;
   width: 150%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%) scale(0.3);
@@ -316,26 +332,26 @@
   100% { opacity: 0; transform: translate(-50%, -50%) scale(1.15); }
 }
 
-/* "Thank you", rising with the reveal — reads with the "I HAVE HOPE" shirt. */
+/* "Thank you" — large, set BEHIND the boy (z2, under the cut-out at z3) so he
+   overlaps it. Over the lighter sky, so a soft dark shadow keeps it legible.
+   Reads together with the "I HAVE HOPE" shirt. */
 .sway-thanks {
   position: absolute;
   left: 50%;
-  top: 14%;
-  z-index: 5;
-  transform: translateX(-50%) translateY(-6px);
-  padding: 0.35rem 0.9rem;
-  border-radius: 9999px;
-  background: var(--color-give);
-  color: var(--color-night);
-  font-weight: 700;
-  font-size: 0.82rem;
-  letter-spacing: 0.01em;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  top: 24%;
+  transform: translate(-50%, -50%) translateY(12px);
+  font-weight: 900;
+  font-size: clamp(2.9rem, 16vw, 5.4rem);
+  line-height: 1;
+  letter-spacing: 0.005em;
+  color: #ffffff;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.65), 0 1px 4px rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.5s ease 0.55s, transform 0.5s ease 0.55s;
+  transition: opacity 0.6s ease 0.5s, transform 0.6s ease 0.5s;
 }
 .sway-scene[data-done="true"] .sway-thanks {
   opacity: 1;
-  transform: translateX(-50%) translateY(0);
+  transform: translate(-50%, -50%) translateY(0);
 }
