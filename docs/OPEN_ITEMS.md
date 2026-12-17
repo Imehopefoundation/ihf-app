@@ -3,7 +3,24 @@
 Tracks every unknown and every deliberate deviation from CLAUDE.md, per the
 brief ("Mark unknowns [CONFIRM] or [VERIFY] … in docs/OPEN_ITEMS.md").
 
-Last updated: 2026-11-09 (Phase 0).
+Last updated: 2026-12-17.
+
+## Pillar imagery — AI-generated, owner-directed (2026-12-17) [CONFIRM with founder]
+The five "core pillars" on the home page now show a **picture of each pillar in
+practice**, in the interactive panel under the write-up
+(`src/components/site/PillarsInteractive.tsx`, `PILLAR_IMAGE`). The files live at
+`public/pillars/<slug>.webp` (resized to 1200px, WebP, metadata stripped).
+These are **AI-generated images**, supplied by the owner and used at the owner's
+explicit instruction. This is a **deliberate deviation** from CLAUDE.md's imagery
+rule ("real African youth and community photography with documented consent
+only; no stock photos of identifiable children") and from the owner's own
+earlier "no fake photos" steer (2026-12-16). The concern (synthetic imagery of
+people, safeguarding sensitivity) was raised and the owner chose to proceed.
+**[CONFIRM] the founder signs off**, and **[CONFIRM] the image→pillar mapping**
+(mapped here by image content, since the supplied files arrived as 1–5.jpg
+without name tags): Kingdom-mindedness=4.jpg, Diligence=3.jpg, Integrity=2.jpg,
+Respect and Honour=5.jpg, Accountability=1.jpg. Replace with consented real
+photography when available by dropping files at the same paths.
 
 ## Approved deviations from CLAUDE.md
 - **Brand palette & type follow the Lovable design, not CLAUDE.md's brand section.**

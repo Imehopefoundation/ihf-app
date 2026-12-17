@@ -2,9 +2,40 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { PILLARS } from "@/lib/content/pillars";
 import { Eyebrow, SectionTitle } from "@/components/site/primitives";
 import { cn } from "@/lib/cn";
+
+/**
+ * A picture of each pillar in practice, keyed by pillar name so the image and
+ * the write-up never drift. See docs/OPEN_ITEMS.md: these are AI-generated
+ * images used at the owner's direction (a deviation from the brief's
+ * consented-photography rule). Replace with real consented photography when
+ * it is available by dropping files at the same paths.
+ */
+const PILLAR_IMAGE: Record<string, { src: string; alt: string }> = {
+  "Kingdom-mindedness": {
+    src: "/pillars/kingdom-mindedness.webp",
+    alt: "IHF members serving their community together, putting others first.",
+  },
+  Diligence: {
+    src: "/pillars/diligence.webp",
+    alt: "Young people building real, practical skills together in a workshop.",
+  },
+  Integrity: {
+    src: "/pillars/integrity.webp",
+    alt: "Members studying and working together openly and honestly.",
+  },
+  "Respect and Honour": {
+    src: "/pillars/respect-and-honour.webp",
+    alt: "Young people honouring an elder before the community.",
+  },
+  Accountability: {
+    src: "/pillars/accountability.webp",
+    alt: "A member reporting project progress honestly to the group.",
+  },
+};
 
 export function PillarsInteractive() {
   const [active, setActive] = useState(0);
@@ -99,6 +130,21 @@ export function PillarsInteractive() {
               <p className="mt-1 text-sm text-ink">{pillar.apply}</p>
             </div>
           </div>
+
+          {/* A picture of the pillar in practice (owner-supplied; see OPEN_ITEMS). */}
+          {PILLAR_IMAGE[pillar.name] && (
+            <div className="mt-6 border-t border-cream-200 pt-6">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[var(--radius)]">
+                <Image
+                  src={PILLAR_IMAGE[pillar.name].src}
+                  alt={PILLAR_IMAGE[pillar.name].alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 480px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
