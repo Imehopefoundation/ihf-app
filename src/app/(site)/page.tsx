@@ -21,7 +21,7 @@ const PROGRAMMES = [
     eyebrow: "Dignity, partnership and stewardship",
     title: "Welfare & Support",
     body:
-      "Standing with members through small, practical projects that meet real need — help given as dignity, never charity.",
+      "Standing with members through small, practical projects that meet real need, with help given as dignity, never charity.",
   },
 ];
 
@@ -68,8 +68,8 @@ export default function Home() {
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-widest text-gold-soft">Approach</h3>
             <p className="mt-2 text-cream/85">
-              Three connected parts — faith, capacity building and community —
-              carried through personalised teaching: each member is matched to a
+              Three connected parts (faith, capacity building and community),
+              carried through personalised teaching. Each member is matched to a
               field, paired with a mentor, and walked with step by step.
             </p>
           </div>
@@ -144,7 +144,7 @@ export default function Home() {
         </div>
         <p className="mt-6 max-w-2xl rounded-[var(--radius-lg)] border border-white/15 p-5 text-cream/80">
           Verified figures are on their way. We only publish impact numbers once
-          they have been checked and approved by our leadership — real,
+          they have been checked and approved by our leadership. They are real,
           aggregated results, never estimates or targets presented as
           achievements, and never any individual&apos;s record.
         </p>

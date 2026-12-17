@@ -38,8 +38,8 @@ export function SiteFooter() {
         <div>
           <Logo onDark />
           <p className="mt-4 max-w-xs text-sm text-cream/70">
-            Financial competence, Faith and Technical competence — raising
-            empowered individuals who in turn raise others, across Africa.
+            Faith, capacity building and community. Raising empowered
+            individuals who in turn raise others, across Africa.
           </p>
         </div>
         {COLUMNS.map((col) => (

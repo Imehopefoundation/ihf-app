@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "Who can take part as a mentee?",
-    a: "Young people aged 6–16. For ages 6–11 a parent or guardian takes part on their behalf; for 12–16 with parental consent. To begin, contact our team.",
+    a: "Young people aged 6 to 16. For ages 6 to 11 a parent or guardian takes part on their behalf; for 12 to 16 with parental consent. To begin, contact our team.",
   },
   {
     q: "How do mentors join IHF?",
@@ -30,7 +30,7 @@ const FAQ = [
   },
   {
     q: "What does it mean to be called a member?",
-    a: "Everyone we serve is a member — valued, accountable and called to multiply. Care is given as dignity, never charity.",
+    a: "Everyone we serve is a member, valued, accountable and called to multiply. Care is given as dignity, never charity.",
   },
 ];
 

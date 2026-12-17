@@ -14,7 +14,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
     <ToastProvider>
       <div className="flex min-h-full flex-col bg-cream">
         <header className="px-4 py-5">
-          <Link href="/" aria-label="IME HOPE FOUNDATION — home">
+          <Link href="/" aria-label="IME HOPE FOUNDATION home">
             <Logo priority />
           </Link>
         </header>

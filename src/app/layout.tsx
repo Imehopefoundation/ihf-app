@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s · IHF",
   },
   description:
-    "IME HOPE FOUNDATION — raising empowered individuals who in turn raise others, across Africa.",
+    "IME HOPE FOUNDATION. Raising empowered individuals who in turn raise others, across Africa.",
   applicationName: "IHF",
   robots: { index: true, follow: true },
 };

@@ -20,7 +20,7 @@ export function HeroHope({ photoSrc }: { photoSrc?: string }) {
           </h1>
           <p className="mt-5 max-w-xl text-base text-ink-soft">
             A God-centred foundation equipping young people across Nigeria and
-            Africa — through faith, capacity building and community — so every
+            Africa through faith, capacity building and community, so every
             life changed goes on to change another.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -100,7 +100,7 @@ export function HeroHope({ photoSrc }: { photoSrc?: string }) {
 
           {!photoSrc && (
             <p className="absolute inset-x-0 -bottom-6 text-center text-xs text-ink-soft">
-              Placeholder — your consented portrait is clipped into Africa here.
+              Placeholder. Your consented portrait is clipped into Africa here.
             </p>
           )}
         </div>

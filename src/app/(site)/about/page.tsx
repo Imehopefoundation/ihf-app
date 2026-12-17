@@ -29,7 +29,7 @@ export default function AboutPage() {
         <Lead>
           IME HOPE FOUNDATION equips individuals across Africa through
           faith-rooted mentorship, capacity building, education and welfare
-          support. Everyone we serve is a member — valued, accountable and
+          support. Everyone we serve is a member, valued, accountable and
           called to multiply.
         </Lead>
       </Section>
@@ -40,7 +40,7 @@ export default function AboutPage() {
             <h2 className="text-xs font-semibold uppercase tracking-widest text-gold">Vision</h2>
             <p className="mt-3 text-lg text-ink">
               A God-centred charity empowering the less privileged through
-              Christian-based knowledge, skills and support — creating a
+              Christian-based knowledge, skills and support, creating a
               multiplying cycle of transformation that breaks the chains of
               mental and financial poverty across Africa.
             </p>
@@ -63,14 +63,14 @@ export default function AboutPage() {
           <div className="rounded-[var(--radius-lg)] border border-cream-200 bg-white p-6">
             <h3 className="font-semibold text-forest">The sieve</h3>
             <p className="mt-2 text-sm text-ink-soft">
-              Life-changing filtration — keeping what is good, true and fruitful,
+              Life-changing filtration, keeping what is good, true and fruitful,
               and letting go of what holds people back.
             </p>
           </div>
           <div className="rounded-[var(--radius-lg)] border border-cream-200 bg-white p-6">
             <h3 className="font-semibold text-forest">The academy</h3>
             <p className="mt-2 text-sm text-ink-soft">
-              Training and formation — a place where character and competence are
+              Training and formation, a place where character and competence are
               built with intention.
             </p>
           </div>

@@ -74,7 +74,7 @@ export async function submitContact(_prev: FormState, formData: FormData): Promi
       return { status: "error", message: "Something went wrong sending your message. Please try again." };
     }
     logger.info("contact_submitted", { topic: parsed.data.topic });
-    return { status: "success", message: "Thank you — your message has been received. We'll be in touch." };
+    return { status: "success", message: "Thank you. Your message has been received. We'll be in touch." };
   } catch {
     // Env not configured yet (no Supabase project): fail honestly, don't pretend.
     logger.error("contact_submit_unavailable", {});
@@ -116,7 +116,7 @@ export async function subscribeSupporter(_prev: FormState, formData: FormData): 
       return { status: "error", message: "Something went wrong. Please try again." };
     }
     logger.info("supporter_subscribed", {});
-    return { status: "success", message: "Thank you — please watch your inbox to confirm." };
+    return { status: "success", message: "Thank you. Please watch your inbox to confirm." };
   } catch {
     logger.error("supporter_subscribe_unavailable", {});
     return { status: "error", message: "Sign-up isn't available just yet. Please try again soon." };

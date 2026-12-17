@@ -27,8 +27,8 @@ export default function PrivacyPage() {
             and organisational measures.
           </p>
           <p>
-            The full privacy notice — being prepared as a draft for legal counsel
-            under the Nigeria Data Protection Act — will be published here once
+            The full privacy notice (being prepared as a draft for legal counsel
+            under the Nigeria Data Protection Act) will be published here once
             approved by IHF governance. Until then, this page is a summary of our
             intentions and does not constitute a statement of legal compliance.
           </p>

@@ -19,7 +19,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-cream-200 bg-cream/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4">
-        <Link href="/" aria-label="IME HOPE FOUNDATION — home" className="shrink-0">
+        <Link href="/" aria-label="IME HOPE FOUNDATION home" className="shrink-0">
           <Logo priority />
         </Link>
 

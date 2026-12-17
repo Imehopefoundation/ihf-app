@@ -12,7 +12,7 @@ const COMMITMENTS = [
   {
     title: "Children come first",
     body:
-      "For ages 6–11 the parent or guardian does everything; there is no child login. For 12–16, a limited, supervised account follows parental consent.",
+      "For ages 6 to 11 the parent or guardian does everything; there is no child login. For 12 to 16, a limited, supervised account follows parental consent.",
   },
   {
     title: "Dual consent",
@@ -22,7 +22,7 @@ const COMMITMENTS = [
   {
     title: "No unsupervised contact",
     body:
-      "There is no private mentor–mentee messaging. Mentoring happens within supervised, accountable settings, and all contact goes through IHF.",
+      "There is no private messaging between a mentor and a mentee. Mentoring happens within supervised, accountable settings, and all contact goes through IHF.",
   },
   {
     title: "Confidentiality",

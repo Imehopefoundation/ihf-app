@@ -46,7 +46,7 @@ export function OurStory({ photoSrc }: { photoSrc?: string }) {
               viewBox={`0 0 ${VB_W} ${VB_H}`}
               className="h-auto w-full"
               role="img"
-              aria-label="IHF members — a single consented photograph shown across three frames"
+              aria-label="IHF members, a single consented photograph shown across three frames"
             >
               <defs>
                 <mask id="story-pills">
@@ -91,7 +91,7 @@ export function OurStory({ photoSrc }: { photoSrc?: string }) {
             </svg>
             {!photoSrc && (
               <p className="mt-2 text-center text-[11px] uppercase tracking-widest text-ink-soft/70">
-                One group photo (consented) — shown across all three frames
+                One group photo (consented), shown across all three frames
               </p>
             )}
           </div>

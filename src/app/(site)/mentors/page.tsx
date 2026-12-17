@@ -17,14 +17,14 @@ export default function MentorsPage() {
           Mentors join IHF by invitation, with profiling, vetting and reference
           checks, and they sign the Mentor Vows and Mentorship Agreement. A
           mentor appears here only after giving written consent and being
-          published by our team — and contact details are never shown. All
+          published by our team, and contact details are never shown. All
           contact goes through IHF.
         </Lead>
       </Section>
 
       <Section tone="white">
         <EmptyState title="No mentor profiles are published yet.">
-          Profiles — photograph, name, skill area and a short biography — will
+          Profiles (photograph, name, skill area and a short biography) will
           appear here once mentors are vetted, consented and published by staff.
         </EmptyState>
       </Section>

@@ -6,7 +6,7 @@ import { SupporterSignup } from "@/components/site/SupporterSignup";
 
 export const metadata: Metadata = {
   title: "Give",
-  description: "Giving as an act of stewardship — private by default, never used for public recognition.",
+  description: "Giving as an act of stewardship, private by default, never used for public recognition.",
 };
 
 export default function GivePage() {

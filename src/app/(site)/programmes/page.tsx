@@ -4,7 +4,7 @@ import { Section, Eyebrow, SectionTitle, Lead } from "@/components/site/primitiv
 export const metadata: Metadata = {
   title: "Programmes",
   description:
-    "Technical Capacity Building, Education & Scholarships, and Welfare & Support — IHF's three mission expressions.",
+    "Technical Capacity Building, Education & Scholarships, and Welfare & Support. IHF's three mission expressions.",
 };
 
 type Programme = {
@@ -29,7 +29,7 @@ const PROGRAMMES: Programme[] = [
     eyebrow: "Learning anchored in faith",
     title: "Education & Scholarships",
     body:
-      "We walk alongside students given a scholarship, making sure they have full support as they grow. Each is held to a set benchmark — staying below it can mean the scholarship is not continued — and all are warmly invited into church and community.",
+      "We walk alongside students given a scholarship, making sure they have full support as they grow. Each is held to a set benchmark. Staying below it can mean the scholarship is not continued. All are warmly invited into church and community.",
     points: ["Full support", "A set benchmark", "Church & community"],
   },
   {
@@ -63,7 +63,7 @@ const HOW_IT_WORKS: { title: string; body: string }[] = [
   },
   {
     title: "Meet, supervised",
-    body: "They then meet their mentor in supervised online sessions — never unsupervised.",
+    body: "They then meet their mentor in supervised online sessions, never unsupervised.",
   },
 ];
 
@@ -92,10 +92,10 @@ export default function ProgrammesPage() {
         <SectionTitle>Three mission expressions</SectionTitle>
         <Lead>
           Every programme serves two age groups, each in the way that fits their
-          stage. For 6–11, a parent or guardian takes part on the child&apos;s
-          behalf — there is no child login. For 12–16, a parent consents and the
-          young person has a limited, supervised account of their own. Matching
-          and waitlists are kept separate for each group.
+          stage. For 6 to 11, a parent or guardian takes part on the child&apos;s
+          behalf, so there is no child login. For 12 to 16, a parent consents and
+          the young person has a limited, supervised account of their own.
+          Matching and waitlists are kept separate for each group.
         </Lead>
       </Section>
 
